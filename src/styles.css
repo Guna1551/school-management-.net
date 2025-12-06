@@ -1,0 +1,9 @@
+/* You can add global styles to this file, and also import other style files */
+:root { --page-x: 1rem; }
+.app-main { flex: 1 0 auto; }
+
+html, body { 
+    max-width: 100%; overflow-x: hidden; background: #f4f6f9;
+ }
+
+.row > * { min-width: 0; }

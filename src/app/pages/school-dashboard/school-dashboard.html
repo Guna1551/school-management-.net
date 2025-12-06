@@ -1,0 +1,140 @@
+<div class="dashboard-page">
+  <div class="container-fluid py-4 px-2 px-sm-3">
+
+    <div class="d-flex">
+      <div class="flex-grow-1">
+        <div class="container-fluid py-4 px-2 px-sm-3">
+
+          <!-- Header -->
+          <div class="row g-2 align-items-center mb-4" [@fadeIn]>
+            <div class="col-12 col-md">
+              <h2 class="fw-bold fs-3 fs-md-2 m-0 lh-sm">
+                <i class="fas fa-school text-primary me-2"></i>
+                School Dashboard
+              </h2>
+            </div>
+            <div class="col-12 col-md-auto">
+              <select class="form-select w-100">
+                <option selected>All Clients</option>
+                <option *ngFor="let client of clients">{{ client.School_Name }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Stat Cards -->
+          <div class="row gy-3 gx-3 mb-4" [@fadeStagger]>
+            <ng-container *ngFor="let card of statCards">
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="dashboard-card" [ngClass]="card.bg" [@fadeIn]>
+                  <h5 class="mb-2 lh-sm">
+                    <i [class]="card.icon"></i> {{ card.title }}
+                  </h5>
+                  <h2 class="m-0">{{ card.value }}</h2>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- Progress & Top Students -->
+          <div class="row g-3 mb-4" [@fadeStagger]>
+            <div class="col-12 col-lg-6">
+              <div class="dashboard-box" [@fadeIn]>
+                <!-- …content unchanged… -->
+                <h5 class="mb-3"><i class="fas fa-tasks text-primary me-2"></i>Course Progress</h5>
+                <p class="mb-1">Math <span class="float-end">70%</span></p>
+                <div class="progress mb-2"><div class="progress-bar bg-primary" style="width:70%"></div></div>
+                <p class="mb-1">Science <span class="float-end">50%</span></p>
+                <div class="progress mb-2"><div class="progress-bar bg-success" style="width:50%"></div></div>
+                <p class="mb-1">English <span class="float-end">85%</span></p>
+                <div class="progress mb-2"><div class="progress-bar bg-warning" style="width:85%"></div></div>
+                <p class="mb-1">History <span class="float-end">40%</span></p>
+                <div class="progress"><div class="progress-bar bg-danger" style="width:40%"></div></div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="dashboard-box" [@fadeIn]>
+                <!-- …content unchanged… -->
+                <h5 class="mb-3"><i class="fas fa-star text-warning me-2"></i>Top Performing Students</h5>
+                <ul class="list-group">
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    Gaja <span class="badge bg-primary">95%</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    Munjikesh <span class="badge bg-success">92%</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    Rajesh <span class="badge bg-info">90%</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    Priya <span class="badge bg-warning">88%</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tables -->
+          <div class="row g-3" [@fadeStagger]>
+            <div class="col-12 col-lg-6">
+              <div class="dashboard-box" [@fadeIn]>
+                <h5 class="mb-3"><i class="fas fa-user-graduate text-primary me-2"></i>Recent Students</h5>
+                <div class="table-responsive">
+                  <table class="table table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Class</th>
+                        <th>Course</th>
+                        <th>City</th>
+                      </tr>
+                    </thead>
+                    <tbody [@fadeRows]>
+                      <tr *ngFor="let student of students | slice:0:5">
+                        <td>{{ student.id }}</td>
+                        <td class="text-wrap">{{ student.name }}</td>
+                        <td>{{ student.class }}</td>
+                        <td>{{ student.course_Id }}</td>
+                        <td class="text-wrap">{{ student.city }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="dashboard-box" [@fadeIn]>
+                <h5 class="mb-3"><i class="fas fa-chalkboard-teacher text-success me-2"></i>Recent Teachers</h5>
+                <div class="table-responsive">
+                  <table class="table table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Sl-No</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Client</th>
+                      </tr>
+                    </thead>
+                    <tbody [@fadeRows]>
+                      <tr *ngFor="let teacher of teachers | slice:0:5">
+                        <td>{{ teacher.id }}</td>
+                        <td class="text-wrap">{{ teacher.teacher_Name }}</td>
+                        <td>{{ teacher.subject_Name }}</td>
+                        <td class="text-wrap">{{ teacher.school_Name }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

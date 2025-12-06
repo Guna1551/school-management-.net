@@ -1,0 +1,66 @@
+.auth-container {
+  background: linear-gradient(135deg, #007bff, #6610f2);
+  animation: backgroundSlide 8s ease-in-out infinite alternate;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 20px;
+  background: #fff;
+  animation: fadeIn 0.8s ease;
+  transition: transform 0.4s;
+}
+
+.auth-card:hover {
+  transform: translateY(-5px);
+}
+
+.toggle-link {
+  color: #007bff;
+  transition: color 0.3s;
+}
+
+.toggle-link:hover {
+  color: #6610f2;
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes backgroundSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.btn-primary {
+  border-radius: 50px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #6610f2;
+  transform: scale(1.02);
+}
+
+@media (max-width: 576px) {
+  .auth-card {
+    margin: 0 15px;
+    padding: 2rem 1.5rem;
+  }
+}

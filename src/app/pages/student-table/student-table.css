@@ -1,0 +1,78 @@
+.student-table-page .table { margin-bottom: 0; }
+.student-table-page .table th, 
+.student-table-page .table td { vertical-align: middle; }
+
+@media (max-width: 576px) {
+  .responsive-stack thead {
+    display: none;                 
+  }
+
+  .responsive-stack tbody tr {
+    display: block;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.06);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .responsive-stack tbody td {
+    display: grid;
+    grid-template-columns: 42% 1fr;  
+    text-align: left !important;
+    padding: 0.4rem 0.25rem;
+    border: 0;                      
+  }
+
+  .responsive-stack tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    opacity: 0.8;
+    padding-right: 0.5rem;
+  }
+
+  .responsive-stack tbody td img {
+    width: 48px; height: 48px; object-fit: cover;
+  }
+
+  .responsive-stack tbody td:last-child {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.student-table-page .card { overflow: visible; }
+.student-table-page .table-responsive { overflow-x: auto; }
+
+
+.update-btn {
+  padding: 10px 30px;
+  font-weight: bold;
+  border-radius: 30px;
+  transition: all 0.3s ease-in-out;
+}
+
+.update-btn:hover {
+  background-color: #ff9800;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+}
+
+.swal2-popup {
+  border-radius: 1rem !important;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.swal2-title {
+  font-weight: 600 !important;
+}
+
+.swal2-confirm, .swal2-cancel {
+  border-radius: 0.5rem !important;
+  padding: 0.6rem 1.2rem !important;
+}
+

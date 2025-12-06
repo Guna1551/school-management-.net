@@ -1,0 +1,55 @@
+<div class="auth-container d-flex justify-content-center align-items-center vh-100">
+  <div class="card auth-card shadow-lg p-4 animate__fadeIn">
+    <h3 class="text-center mb-4">
+      <i class="fas fa-user-circle"></i> {{ isLogin ? 'Login' : 'Register' }}
+    </h3>
+
+    <!-- novalidate so we control validation with SweetAlert -->
+    <form (ngSubmit)="onSubmit()" novalidate>
+      <div class="mb-3">
+        <label class="form-label">
+          <i class="fas fa-user"></i> Username
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="user.username"
+          name="username"
+          required
+          data-bs-toggle="tooltip"
+          data-bs-placement="top"
+          title="Enter username"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">
+          <i class="fas fa-lock"></i> Password
+        </label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="user.password"
+          name="password"
+          required
+          data-bs-toggle="tooltip"
+          data-bs-placement="top"
+          title="Enter password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mb-3">
+        {{ isLogin ? 'Login' : 'Register' }}
+      </button>
+    </form>
+
+    <div class="text-center">
+      <small>
+        {{ isLogin ? "Don't have an account?" : "Already have an account?" }}
+        <a href="#" (click)="toggleForm()" class="text-decoration-none toggle-link">
+          {{ isLogin ? 'Register here' : 'Login here' }}
+        </a>
+      </small>
+    </div>
+  </div>
+</div>

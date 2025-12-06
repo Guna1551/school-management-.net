@@ -1,0 +1,60 @@
+<div class="container mt-5">
+  <div class="card shadow-lg p-4 animate__animated animate__fadeInDown">
+    <h3 class="mb-3 text-center"><i class="fas fa-user-plus"></i> Add Student</h3>
+    <section class="container">
+    <form class="row g-3 p-5 my-3 text-dark needs-validation">
+
+      <!-- <div class="col-md-3">
+        <label class="form-label">Id</label>
+        <input type="number" [(ngModel)]="studentObj.id" name="id" class="form-control" required>
+      </div> -->
+
+      <div class="col-md-5">
+        <label class="form-label">Name</label>
+        <input type="text" [(ngModel)]="studentObj.name" name="student_Name" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Class</label>
+        <input type="text" [(ngModel)]="studentObj.class" name="student_Class" class="form-control" required>
+      </div>
+
+      <!-- <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="text" [(ngModel)]="studentObj.email" name="email" class="form-control" required>
+      </div> -->
+
+      <!-- <div class="col-md-3">
+        <label class="form-label">Age</label>
+        <input type="number" [(ngModel)]="studentObj.age" name="age" class="form-control">
+      </div> -->
+
+      <!-- <div class="col-md-3">
+        <label class="form-label">Gender</label>
+        <select [(ngModel)]="studentObj.gender" name="gender" class="form-select"> 
+          <option value="">Select...</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div> -->
+
+      <div class="col-md-6">
+        <label class="form-label">City</label>
+        <input type="text" [(ngModel)]="studentObj.city" name="city" class="form-control">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Phone</label>
+        <input type="number" [(ngModel)]="studentObj.mobile_No" name="phone" class="form-control">
+      </div>
+      <div class="col-md-6">
+      <button type="button" (click)="onSaveStudent()" class="btn btn-primary w-100"><i class="fas fa-save"></i> Submit</button>
+      </div>
+      <div class="col-md-6">
+        <button type="button" (click)="onDetails()" class="btn btn-primary w-100"><i class="fas fa-table"></i> All Students</button>
+      </div>
+    </form>
+    </section>
+  </div>
+</div>
